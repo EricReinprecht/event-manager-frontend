@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+const development = import.meta.env.DEV || import.meta.env.VITE_APP_ENV === 'development';
+
 export const registerSchema = z
     .object({
         username: z
@@ -27,7 +29,7 @@ export const registerSchema = z
             .min(1, {
                 error: 'validation.passwordRequired',
             })
-            .min(12, {
+            .min(development ? 1 : 12, {
                 error: 'validation.passwordLength',
             })
             .max(128, {
